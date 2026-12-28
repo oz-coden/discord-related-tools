@@ -67,11 +67,11 @@ Windows, macOS, and Linux are supported. The bot uses `discord.js`; dependency v
 
    `check` checks local configuration and module loading without connecting to Discord; it does not verify the token's validity. After `Ready!` appears, try `/ping` in your server. Stop with Ctrl+C.
 
-For hosting, set the environment variables in the service's settings, install with `npm ci --omit=dev`, and start with `npm start`. A continuously running process is required to maintain the Discord connection.
+For hosting, set the working directory to `tools/auto-message-reference/`. Set the environment variables in the service's settings, install with `npm ci --omit=dev`, and start with `npm start`. A continuously running process is required to maintain the Discord connection.
 
 ### Docker (optional)
 
-After creating `.env`, run these commands in the repository directory:
+After creating `.env`, run these commands in `tools/auto-message-reference/`:
 
 ```sh
 docker build -t reference-bot .
@@ -94,7 +94,7 @@ Offline development checks are available with `npm test`.
 
 ### Environment variables
 
-Copy `.env.example` to `.env` in the repository directory:
+Copy `.env.example` to `.env` in `tools/auto-message-reference/`:
 
 - Linux / macOS: `cp .env.example .env`
 - Windows PowerShell: `Copy-Item .env.example .env`
@@ -191,11 +191,11 @@ Windows／macOS／Linux で動作します。依存パッケージは `discord.j
 
    `check` は Discord に接続せず、ローカルの設定とモジュールの読み込みを確認します。トークンの有効性は確認しません。`Ready!` が表示されたら、サーバーで `/ping` を実行してください。終了は Ctrl+C です。
 
-ホスティングサービスでは管理画面から環境変数を設定し、インストールコマンドに `npm ci --omit=dev`、起動コマンドに `npm start` を指定できます。Discord への接続を維持するため、プロセスを常時実行できる環境が必要です。
+ホスティングサービスでは作業ディレクトリを `tools/auto-message-reference/` に指定します。管理画面から環境変数を設定し、インストールコマンドに `npm ci --omit=dev`、起動コマンドに `npm start` を指定できます。Discord への接続を維持するため、プロセスを常時実行できる環境が必要です。
 
 ### Docker を使う場合（任意）
 
-`.env` を作成してから、リポジトリのディレクトリで実行します。
+`.env` を作成してから、`tools/auto-message-reference/`で実行します。
 
 ```sh
 docker build -t reference-bot .
@@ -218,7 +218,7 @@ docker logs -f reference-bot
 
 ### 環境変数
 
-リポジトリのディレクトリで `.env.example` を `.env` にコピーします。
+`tools/auto-message-reference/`で `.env.example` を `.env` にコピーします。
 
 - Linux／macOS: `cp .env.example .env`
 - Windows PowerShell: `Copy-Item .env.example .env`
@@ -244,4 +244,6 @@ DISCORD_TOKEN=自分のBotトークン
 
 ## ライセンス
 
-This project is released under the [MIT License](LICENSE).
+[MIT ライセンス](LICENSE)
+
+[ツール一覧 / All tools](../../README.md)

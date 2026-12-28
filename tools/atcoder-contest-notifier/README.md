@@ -1,4 +1,17 @@
-# Send AtCoder Contests to Discord
+# AtCoder Contest Notifier
+
+AtCoder のコンテストの新着、開催当日、開始前に Discord へ通知します。
+
+## 導入
+
+1. [Google Apps Script](https://script.google.com/) で非公開のプロジェクトを作り、[code.gs](code.gs) を貼り付けます。
+2. `CONFIG.WEBHOOK_URL` の `YOUR_DISCORD_WEBHOOK_URL` を通知先の Webhook URL に置き換えます。URL は公開しないでください。
+3. `checkAtCoderContests` を実行して権限を許可します。**初回は一覧を記録するだけで、通知は送りません。**
+4. 「トリガー」で同じ関数を選び、時間主導型の時間ベースのタイマーで1時間ごとに実行します。
+
+既定では全大会が対象です。ABC と ARC に絞る場合は `CONTEST_PREFIXES` を `["abc", "arc"]` にします。当日の判定は日本時間です。開始前の通知は残り120分以内に入ってからの実行時に送るため、開始ちょうど2時間前とは限りません。
+
+## Overview
 
 Google Apps Script (GAS) notifier for upcoming AtCoder contests using a Discord webhook.
 
@@ -31,7 +44,7 @@ You can leave the trigger disabled until you want to resume following contests.
 | Field | Default | Description |
 | --- | --- | --- |
 | `WEBHOOK_URL` | Placeholder | Discord webhook URL. Set privately. |
-| `ATCODER_URL` | AtCoder present contests | Official upcoming-contest source. |
+| `ATCODER_URL` | AtCoder contest list | Official upcoming-contest source. |
 | `TIMEZONE` | `Asia/Tokyo` | Date formatting and day-of-contest comparison. |
 | `REMINDER_MINUTES` | `120` | How early a reminder can be sent. |
 | `CONTEST_PREFIXES` | `[]` | Empty means all. For ABC/ARC/AGC/AHC only, use `["abc", "arc", "agc", "ahc"]`. |
@@ -55,4 +68,6 @@ The first run only initializes the new-announcement flag for currently listed co
 
 ## License
 
-MIT.
+[MIT](LICENSE).
+
+[ツール一覧 / All tools](../../README.md)

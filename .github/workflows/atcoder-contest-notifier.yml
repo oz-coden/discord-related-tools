@@ -1,0 +1,19 @@
+name: atcoder-contest-notifier
+on:
+  push:
+    paths:
+      - 'tools/atcoder-contest-notifier/**'
+      - '.github/workflows/atcoder-contest-notifier.yml'
+      - '.github/workflows/gas.yml'
+  pull_request:
+    paths:
+      - 'tools/atcoder-contest-notifier/**'
+      - '.github/workflows/atcoder-contest-notifier.yml'
+      - '.github/workflows/gas.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/gas.yml
+    with:
+      tool: atcoder-contest-notifier

@@ -1,0 +1,19 @@
+name: splatoon-3-weapon-selector
+on:
+  push:
+    paths:
+      - 'tools/splatoon-3-weapon-selector/**'
+      - '.github/workflows/splatoon-3-weapon-selector.yml'
+      - '.github/workflows/bot.yml'
+  pull_request:
+    paths:
+      - 'tools/splatoon-3-weapon-selector/**'
+      - '.github/workflows/splatoon-3-weapon-selector.yml'
+      - '.github/workflows/bot.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/bot.yml
+    with:
+      tool: splatoon-3-weapon-selector

@@ -1,0 +1,19 @@
+name: auto-message-reference
+on:
+  push:
+    paths:
+      - 'tools/auto-message-reference/**'
+      - '.github/workflows/auto-message-reference.yml'
+      - '.github/workflows/bot.yml'
+  pull_request:
+    paths:
+      - 'tools/auto-message-reference/**'
+      - '.github/workflows/auto-message-reference.yml'
+      - '.github/workflows/bot.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/bot.yml
+    with:
+      tool: auto-message-reference

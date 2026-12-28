@@ -1,0 +1,37 @@
+on:
+  workflow_call:
+    inputs:
+      tool:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24, 26]
+    defaults:
+      run:
+        working-directory: tools/${{ inputs.tool }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: tools/${{ inputs.tool }}/package-lock.json
+      - run: npm ci
+      - run: npm test
+  container:
+    defaults:
+      run:
+        working-directory: tools/${{ inputs.tool }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t bot-check .
+      - run: docker run --rm -e DISCORD_TOKEN=offline-test-token bot-check node main.js --check

@@ -1,0 +1,21 @@
+{
+  "name": "splatoon-3-weapon-random-selector-for-discord",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test",
+    "check": "node main.js --check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "14.27.0"
+  },
+  "description": "Discord bot that randomly selects Splatoon 3 weapons.",
+  "private": true,
+  "engines": {
+    "node": ">=24.17.0"
+  }
+}

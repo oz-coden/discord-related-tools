@@ -1,0 +1,20 @@
+on:
+  workflow_call:
+    inputs:
+      tool:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  syntax:
+    defaults:
+      run:
+        working-directory: tools/${{ inputs.tool }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check < code.gs

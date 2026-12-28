@@ -1,0 +1,19 @@
+name: weather-notifier
+on:
+  push:
+    paths:
+      - 'tools/weather-notifier/**'
+      - '.github/workflows/weather-notifier.yml'
+      - '.github/workflows/gas.yml'
+  pull_request:
+    paths:
+      - 'tools/weather-notifier/**'
+      - '.github/workflows/weather-notifier.yml'
+      - '.github/workflows/gas.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/gas.yml
+    with:
+      tool: weather-notifier

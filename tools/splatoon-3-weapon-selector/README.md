@@ -19,7 +19,7 @@ The Japanese section is [available below](#目次).
 This contains Japanese Splatoon Weapon Name!  
 So if you want to use in English, you need to replace the name in `main.js` and `splatoon3weapon.js`.  
 
-This is a Discord bot written in Node.js that randomly selects weapons from a bundled list for Splatoon 3 Version 11.2.0 on Discord. The weapon list is not updated automatically.
+This Node.js bot picks a random Splatoon 3 weapon and posts it on Discord. The bundled list covers all 160 non-replica weapon kits in Ver. 12.0.1. It does not update automatically.
 
 ## Background of Development
 
@@ -155,7 +155,7 @@ Note: I have no relationship with Splatoon 3 and Nintendo.
 
 ## 概要
 
-Discord上でSplatoon 3バージョン11.2.0に存在するブキをランダムに選択してその内容を送信するためのNode.jsで動作するDiscord Botです。ブキリストは自動更新されません。
+『スプラトゥーン3』のブキをランダムに選び、Discordに投稿するNode.js製のBotです。Ver. 12.0.1の対戦用ブキのうち、レプリカを除く全160種を収録しています。ブキ一覧は自動更新されません。
 
 ## 開発背景
 

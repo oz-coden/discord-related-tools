@@ -1,6 +1,6 @@
 {
   "name": "splatoon-3-weapon-random-selector-for-discord",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "main.js",
   "scripts": {
     "start": "node main.js",
